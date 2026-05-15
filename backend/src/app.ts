@@ -35,10 +35,12 @@ app.use(
       "http://localhost:5173",
       "http://localhost:3002",
       "https://mind-track-1iwr.onrender.com",
+      "https://mind-track-livid.vercel.app",
     ],
     credentials: true,
   }),
 );
+app.options("*", cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

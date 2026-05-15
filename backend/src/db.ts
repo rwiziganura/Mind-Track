@@ -20,7 +20,10 @@ export function getDb(): Db | null {
   }
 
   // Lazy-connect so the server can boot without a DB.
-  _pool = mysql.createPool(url);
+  _pool = mysql.createPool({
+    uri: url,
+    ssl: { rejectUnauthorized: true },
+  });
   _db = drizzle(_pool, { schema, mode: "default" });
   return _db;
 }

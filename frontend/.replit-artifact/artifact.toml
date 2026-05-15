@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "MindTrack"
+version = "1.0.0"
+id = "artifacts/mindtrack"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25352
+
+[services.development]
+run = "pnpm --filter @workspace/mindtrack run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mindtrack", "run", "build" ]
+publicDir = "artifacts/mindtrack/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25352"
+BASE_PATH = "/"

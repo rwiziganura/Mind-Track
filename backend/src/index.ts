@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import path from "node:path";
 import app from "./app";
+import { getDb, pingDb } from "./db";
 import { logger } from "./lib/logger";
 
 // Load backend/.env explicitly (more reliable than implicit cwd loading)
@@ -21,11 +22,20 @@ logger.info(
   "Boot config",
 );
 
-app.listen(port, (err) => {
+app.listen(port, async (err) => {
   if (err) {
     logger.error({ err }, "Error listening on port");
     process.exit(1);
   }
 
   logger.info({ port }, "Server listening");
+
+  // Ping TiDB to confirm connection
+  getDb();
+  const connected = await pingDb();
+  if (connected) {
+    logger.info("TiDB connected successfully ✓");
+  } else {
+    logger.error("TiDB connection failed ✗");
+  }
 });
